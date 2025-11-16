@@ -1,32 +1,32 @@
-import React, { useState } from 'react';
-import './UserForm.css';
+import React, { useState } from "react";
+import "./UserForm.css";
 
 function UserForm({ onSubmit, loading }) {
   const [formData, setFormData] = useState({
-    name: '',
-    age: '',
-    weight: '',
-    height: '',
-    healthMessage: ''
+    name: "",
+    age: "",
+    weight: "",
+    height: "",
+    healthMessage: "",
   });
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     const userData = {
       ...formData,
       age: parseInt(formData.age),
       weight: parseFloat(formData.weight),
-      height: parseFloat(formData.height)
+      height: parseFloat(formData.height),
     };
-    
+
     onSubmit(userData);
   };
 
@@ -95,9 +95,7 @@ function UserForm({ onSubmit, loading }) {
         </div>
 
         <div className="form-group">
-          <label htmlFor="healthMessage">
-            Health Conditions (optional):
-          </label>
+          <label htmlFor="healthMessage">Health Conditions (optional):</label>
           <textarea
             id="healthMessage"
             name="healthMessage"
@@ -107,12 +105,13 @@ function UserForm({ onSubmit, loading }) {
             rows="3"
           />
           <small className="help-text">
-            Examples: "I have diabetes", "I struggle with high blood pressure", "I have heart problems"
+            Examples: "I have diabetes", "I struggle with high blood pressure",
+            "I have heart problems"
           </small>
         </div>
 
         <button type="submit" className="submit-btn" disabled={loading}>
-          {loading ? 'Analyzing...' : 'Get Recommendations'}
+          {loading ? "Analyzing..." : "Get Recommendations"}
         </button>
       </form>
     </div>

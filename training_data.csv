@@ -1,0 +1,54 @@
+age,bmi,disease,category
+22,21.5,,Main Course
+25,22.0,,Main Course
+28,23.1,,Starter
+30,24.5,,Main Course
+32,25.0,,Salad
+35,26.0,Obesity,Salad
+38,27.2,Obesity,Soup
+40,28.0,Obesity,Starter
+42,29.5,Obesity,Salad
+45,31.0,Obesity,Soup
+26,21.8,Diabetes,Salad
+29,22.5,Diabetes,Salad
+33,24.0,Diabetes,Soup
+36,25.5,Diabetes,Salad
+39,27.0,Diabetes,Soup
+42,28.0,Diabetes,Salad
+45,29.5,Diabetes,Soup
+50,30.0,Diabetes,Starter
+55,31.5,Diabetes,Soup
+60,32.0,Diabetes,Salad
+28,22.5,Hypertension,Salad
+32,23.0,Hypertension,Soup
+36,25.0,Hypertension,Salad
+40,26.5,Hypertension,Soup
+44,27.5,Hypertension,Starter
+48,28.5,Hypertension,Soup
+52,30.0,Hypertension,Salad
+56,31.5,Hypertension,Soup
+60,32.0,Hypertension,Salad
+65,33.0,Hypertension,Soup
+30,22.0,Heart Disease,Salad
+35,23.0,Heart Disease,Soup
+40,25.0,Heart Disease,Salad
+45,26.5,Heart Disease,Soup
+50,28.0,Heart Disease,Salad
+55,29.0,Heart Disease,Soup
+60,30.0,Heart Disease,Salad
+65,32.0,Heart Disease,Soup
+70,33.0,Heart Disease,Salad
+28,23.0,,Main Course
+33,24.0,,Starter
+38,25.0,,Main Course
+43,26.0,,Salad
+48,27.0,,Main Course
+53,28.0,Obesity,Salad
+58,30.0,Obesity,Soup
+63,32.0,Heart Disease,Soup
+68,34.0,Heart Disease,Salad
+72,35.0,Hypertension,Soup
+24,20.8,,Main Course
+37,23.51,Diabetes,Salad
+16,23.51,Heart Disease,Main Course
+16,23.51,None,Main Course

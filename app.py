@@ -17,19 +17,9 @@ class RestaurantHealthAPI:
         return pd.read_csv("menu.csv")
 
     def train_knn(self):
-        train = [
-            [25, 22.0, 0, 'Main Course'],
-            [35, 28.0, 1, 'Salad'],
-            [45, 30.0, 2, 'Soup'],
-            [55, 26.0, 3, 'Starter'],
-            [30, 24.0, 0, 'Main Course'],
-            [40, 32.0, 4, 'Salad'],
-            [28, 21.0, 0, 'Dessert'],
-            [50, 27.0, 2, 'Soup'],
-            [33, 25.5, 1, 'Salad'],
-            [42, 29.0, 3, 'Starter'],
-        ]
-        diseases = ['None', 'Diabetes', 'Hypertension', 'Heart np', 'Obesity']
+        train = pd.read_csv("training_data.csv")
+
+        diseases = ['None', 'Diabetes', 'Hypertension', 'Heart Disease', 'Obesity']
         disease_encoder = LabelEncoder()
         disease_encoder.fit(diseases)
 
@@ -37,12 +27,49 @@ class RestaurantHealthAPI:
         cat_encoder = LabelEncoder()
         cat_encoder.fit(categories)
 
-        X = np.array([row[:3] for row in train], dtype=float)
-        y = cat_encoder.transform([row[3] for row in train])
+        def encode_disease(x):
+            if pd.isna(x) or str(x).strip() == '':
+                x = 'None'
+            return disease_encoder.transform([str(x).strip()])[0]
+
+        train['disease_num'] = train['disease'].apply(encode_disease)
+
+        X = train[['age', 'bmi', 'disease_num']].values.astype(float)
+        y = cat_encoder.transform(train['category'])
+
         knn = KNeighborsClassifier(n_neighbors=3)
         knn.fit(X, y)
-        return knn, disease_encoder, cat_encoder
 
+        return knn, disease_encoder, cat_encoder
+    
+    def auto_learn(self, age, bmi, disease, predicted_category):
+        df = pd.read_csv("training_data.csv")
+    
+        # Check if already exists
+        exists = df[
+            (df['age'] == age) &
+            (df['bmi'] == bmi) &
+            (df['disease'] == disease) &
+            (df['category'] == predicted_category)
+        ]
+    
+        if exists.empty:
+            # Add new row
+            df.loc[len(df)] = {
+                "age": age,
+                "bmi": bmi,
+                "disease": disease,
+                "category": predicted_category
+            }
+            df.to_csv("training_data.csv", index=False)
+    
+            # Retrain KNN
+            self.knn, self.disease_encoder, self.cat_encoder = self.train_knn()
+    
+            return True  # means auto-learning happened
+    
+        return False  # no learning needed 
+        
     def detect_disease(self, message):
         msg = message.lower()
         mapping = {
@@ -102,7 +129,15 @@ class RestaurantHealthAPI:
         
         avoid, suggest = self.filter_menu(disease, bmi_kind)
         ai_cat = self.predict_category(user_data["age"], bmi, disease)
-        
+
+        # AUTO LEARNING STEP
+        self.auto_learn(
+            age=user_data["age"],
+            bmi=bmi,
+            disease=disease,
+            predicted_category=ai_cat
+        )
+
         if ai_cat not in suggest:
             suggest.append(ai_cat)
         
