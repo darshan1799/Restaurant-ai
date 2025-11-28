@@ -1,0 +1,238 @@
+.recommendations-container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 248, 240, 0.98) 100%);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 15px 40px rgba(232, 90, 79, 0.2);
+  border: 2px solid rgba(232, 90, 79, 0.1);
+}
+
+.user-summary h2 {
+  background: linear-gradient(135deg, #E85A4F 0%, #2D7A7A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.health-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.metric-card {
+  background: linear-gradient(135deg, #FFF8E1 0%, #E8F5E9 100%);
+  padding: 1.25rem;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid rgba(78, 205, 196, 0.2);
+  box-shadow: 0 4px 15px rgba(232, 90, 79, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(232, 90, 79, 0.2);
+}
+
+.metric-card .label {
+  color: #2D7A7A;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.metric-card .value {
+  color: #E85A4F;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.bmi-underweight {
+  color: #4ECDC4 !important;
+}
+
+.bmi-normal {
+  color: #66BB6A !important;
+}
+
+.bmi-overweight {
+  color: #FFA726 !important;
+}
+
+.bmi-obese {
+  color: #E85A4F !important;
+}
+
+.categories-section {
+  margin-bottom: 2rem;
+}
+
+.categories-section h3 {
+  color: #2D7A7A;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.category-tag {
+  background: linear-gradient(135deg, #4ECDC4 0%, #2D7A7A 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(45, 122, 122, 0.3);
+}
+
+.recommendations-section h3 {
+  color: #2D7A7A;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.food-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF8E1 100%);
+  border-radius: 15px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(232, 90, 79, 0.1);
+  box-shadow: 0 4px 15px rgba(232, 90, 79, 0.1);
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(232, 90, 79, 0.25);
+  border-color: #4ECDC4;
+}
+
+.food-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.food-header h4 {
+  color: #2D7A7A;
+  margin: 0;
+  font-size: 1.1rem;
+  flex: 1;
+  font-weight: 600;
+}
+
+.food-category {
+  background: linear-gradient(135deg, #FFE0B2 0%, #FFCCBC 100%);
+  color: #E85A4F;
+  padding: 0.25rem 0.75rem;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.nutrition-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.nutrition-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+}
+
+.nutrition-label {
+  color: #8D6E63;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nutrition-value {
+  color: #2D7A7A;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.avoid-section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 3px solid #FFCCBC;
+}
+
+.avoid-section h3 {
+  color: #E85A4F;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.avoid-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.avoid-item {
+  background: linear-gradient(135deg, #FFE0E0 0%, #FFCCBC 100%);
+  color: #C62828;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid rgba(198, 40, 40, 0.2);
+}
+
+.chart-toggle {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.toggle-btn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #E85A4F 0%, #FF8A65 50%, #4ECDC4 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(232, 90, 79, 0.3);
+}
+
+.toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(232, 90, 79, 0.5);
+  background: linear-gradient(135deg, #FF8A65 0%, #E85A4F 50%, #2D7A7A 100%);
+}
+
+@media (max-width: 768px) {
+  .recommendations-container {
+    padding: 1.5rem;
+  }
+  
+  .health-metrics {
+    grid-template-columns: 1fr;
+  }
+  
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+}
