@@ -4,6 +4,9 @@ import pandas as pd
 import numpy as np
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import LabelEncoder
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
 
 app = Flask(__name__)
 CORS(app)
@@ -37,10 +40,23 @@ class RestaurantHealthAPI:
         X = train[['age', 'bmi', 'disease_num']].values.astype(float)
         y = cat_encoder.transform(train['category'])
 
-        knn = KNeighborsClassifier(n_neighbors=3)
-        knn.fit(X, y)
+    # 🔥 Train-Test Split (80% train, 20% test)
+        X_train, X_test, y_train, y_test = train_test_split(
+            X, y, test_size=0.2, random_state=42
+        )
 
+        knn = KNeighborsClassifier(n_neighbors=3)
+        knn.fit(X_train, y_train)
+
+    # 🔥 Accuracy Calculation
+        predictions = knn.predict(X_test)
+        accuracy = accuracy_score(y_test, predictions)
+        print("KNN Model Accuracy:", accuracy)
+
+    # Save accuracy in the object
+        self.accuracy = accuracy
         return knn, disease_encoder, cat_encoder
+
     
     def auto_learn(self, age, bmi, disease, predicted_category):
         df = pd.read_csv("training_data.csv")
@@ -102,18 +118,18 @@ class RestaurantHealthAPI:
         suggest = []
         if disease == "Diabetes":
             avoid = self.menu[self.menu["sugar"] > 20]["name"].tolist()
-            suggest = ['Salad', 'Soup', 'Main Course']
+            suggest = ['Salad', 'Soup', 'Main Course','Snacks','Drinks']
         elif disease == "Hypertension":
             avoid = self.menu[self.menu["salt"] > 800]["name"].tolist()
-            suggest = ['Salad', 'Soup', 'Starter']
+            suggest = ['Salad', 'Soup', 'Starter','Snacks','Drinks']
         elif disease == "Heart Disease":
             avoid = self.menu[self.menu["fat"] > 25]["name"].tolist()
-            suggest = ['Salad', 'Soup', 'Starter']
+            suggest = ['Salad', 'Soup', 'Starter','Snacks','Drinks']
         elif disease == "Obesity" or bmi_type == "Obese":
             avoid = self.menu[self.menu["calories"] > 400]["name"].tolist()
-            suggest = ['Salad', 'Soup', 'Starter']
+            suggest = ['Salad', 'Soup', 'Starter','Snacks','Drinks']
         else:
-            suggest = ['Starter', 'Main Course', 'Salad', 'Soup', 'Dessert']
+            suggest = ['Starter', 'Main Course', 'Salad', 'Soup', 'Dessert','Snacks','Drinks']
         return avoid, suggest
 
     def predict_category(self, age, bmi, disease):

@@ -89,3 +89,8 @@ age,bmi,disease,category
 21,34.69,,Main Course
 47,30.92,Hypertension,Salad
 25,20.55,Hypertension,Main Course
+25,20.55,,Main Course
+25,20.55,Diabetes,Salad
+25,20.55,Heart Disease,Salad
+3,555.56,Heart Disease,Main Course
+30,277.78,Hypertension,Main Course
